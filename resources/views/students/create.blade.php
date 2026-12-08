@@ -1,58 +1,47 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Course</title>
-</head>
-<body>
+ @extends('layouts.main')
 
-    <h1>Add Course</h1>
+@section('title', 'Add Student')
+
+@section('content')
+
+    <h2>Add Student</h2>
 
     @if($errors->any())
-        <ul>
+        <ul style="color: red;">
             @foreach($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach
         </ul>
     @endif
 
-    <form action="/courses" method="POST">
+    <form action="{{ route('students.store') }}" method="POST">
         @csrf
 
-        <label>Course Name:</label>
-        <input type="text" name="name">
+        <label>Student Name:</label>
+        <input type="text" name="name" value="{{ old('name') }}" required>
         <br><br>
 
-        <label>Description:</label>
-        <textarea name="description"></textarea>
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ old('email') }}" required>
         <br><br>
 
-        <label>Duration (Weeks):</label>
-        <input type="number" name="duration">
+        <label>Phone:</label>
+        <input type="text" name="phone" value="{{ old('phone') }}" required>
         <br><br>
 
-        <label>Fee:</label>
-        <input type="number" step="0.01" name="fee">
+        <label>Address:</label>
+        <textarea name="address">{{ old('address') }}</textarea>
         <br><br>
 
-        <label>Difficulty:</label>
-        <select name="difficulty">
-            <option value="">Select Difficulty</option>
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
-        </select>
+        <label>Date of Birth:</label>
+        <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
         <br><br>
 
-        <label>Active:</label>
-        <input type="checkbox" name="is_active" value="1" checked>
-        <br><br>
-
-        <button type="submit">Save Course</button>
-
+        <button type="submit">Save Student</button>
     </form>
 
     <br>
-    <a href="/courses">Back to Course List</a>
 
-</body>
-</html>
+    <a href="{{ route('students.index') }}">Back to Student List</a>
+
+@endsection
