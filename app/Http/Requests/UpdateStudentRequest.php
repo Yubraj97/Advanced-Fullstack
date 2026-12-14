@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Student;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -23,12 +23,13 @@ class UpdateStudentRequest extends FormRequest
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('students', 'email')->ignore($student),
+                Rule::unique('students', 'email')
+                    ->ignore($student->id),
             ],
 
             'phone' => 'required|string|max:20',
             'address' => 'nullable|string|max:500',
-            'date_of_birth' => 'nullable|date|before_or_equal:today',
+            'date_of_birth' => 'nullable|date',
         ];
     }
 }
