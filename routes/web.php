@@ -1,13 +1,54 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\CourseController;
 
+// Home Route
 Route::get('/', function () {
-    return redirect()->route('students.index');
+    if (Auth::check()) {
+        return redirect()->route('students.index');
+    }
+
+    return redirect()->route('login');
 });
 
-Route::resource('students', StudentController::class);
+// Temporary Force Logout Route
+Route::get('/force-logout', function () {
+    Auth::logout();
 
-Route::resource('courses', CourseController::class);
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
+
+    return redirect()->route('login');
+});
+
+// Guest Routes
+Route::middleware('guest')->group(function () {
+
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.submit');
+
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.submit');
+});
+
+// Authenticated Routes
+Route::middleware('auth')->group(function () {
+
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+    Route::resource('students', StudentController::class);
+
+    Route::resource('courses', CourseController::class);
+
+});

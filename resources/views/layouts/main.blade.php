@@ -5,12 +5,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title', 'Workshop 2')</title>
+    <title>@yield('title', 'Workshop 4')</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
             margin: 30px;
+        }
+
+        nav {
+            padding: 15px;
+            background: #222;
+            color: white;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav form {
+            margin-left: auto;
+        }
+
+        nav button {
+            padding: 7px 14px;
+            cursor: pointer;
         }
 
         table {
@@ -35,9 +58,17 @@
 </head>
 <body>
 
-    <h1>Workshop 2 - Student and Course Management</h1>
+    @include('components.navbar')
+
+    <h1>Workshop 4 - Student and Course Management</h1>
 
     <hr>
+
+    @if (session('success'))
+        <p style="color: green;">
+            {{ session('success') }}
+        </p>
+    @endif
 
     @yield('content')
 
