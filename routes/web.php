@@ -47,7 +47,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
+    // Student data endpoint (JSON) - must be before the resource route
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
+
     Route::resource('students', StudentController::class);
+
+    // Course search endpoint (JSON) - must be before the resource route
+    Route::get('courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
 
     Route::resource('courses', CourseController::class);
 

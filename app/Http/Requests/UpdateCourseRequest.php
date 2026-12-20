@@ -8,7 +8,11 @@ class UpdateCourseRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        $course = $this->route('course');
+
+        return $course !== null
+            && $this->user() !== null
+            && $this->user()->can('manage-course', $course);
     }
 
     public function rules(): array
