@@ -1,47 +1,32 @@
- @extends('layouts.main')
+@extends('layouts.main')
 
 @section('title', 'Add Student')
 
 @section('content')
 
-    <h2>Add Student</h2>
-
-    @if($errors->any())
-        <ul style="color: red;">
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+<div class="mx-auto w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    <h1 class="text-2xl font-bold text-slate-900">Add Student</h1>
+    <p class="mb-6 mt-1 text-sm text-slate-500">Register a new student in the institute.</p>
 
     <form action="{{ route('students.store') }}" method="POST">
         @csrf
 
-        <label>Student Name:</label>
-        <input type="text" name="name" value="{{ old('name') }}" required>
-        <br><br>
+        <x-form-input name="name" label="Student Name" required />
 
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ old('email') }}" required>
-        <br><br>
+        <div class="grid grid-cols-1 gap-x-4 md:grid-cols-2">
+            <x-form-input name="email" label="Email" type="email" required />
+            <x-form-input name="phone" label="Phone" required />
+        </div>
 
-        <label>Phone:</label>
-        <input type="text" name="phone" value="{{ old('phone') }}" required>
-        <br><br>
+        <x-form-textarea name="address" label="Address" />
 
-        <label>Address:</label>
-        <textarea name="address">{{ old('address') }}</textarea>
-        <br><br>
+        <x-form-input name="date_of_birth" label="Date of Birth" type="date" />
 
-        <label>Date of Birth:</label>
-        <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
-        <br><br>
-
-        <button type="submit">Save Student</button>
+        <div class="mt-2 flex flex-col gap-3 sm:flex-row">
+            <x-button type="submit">Save Student</x-button>
+            <x-button variant="secondary" :href="route('students.index')">Back to Student List</x-button>
+        </div>
     </form>
-
-    <br>
-
-    <a href="{{ route('students.index') }}">Back to Student List</a>
+</div>
 
 @endsection

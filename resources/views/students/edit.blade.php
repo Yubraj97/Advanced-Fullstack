@@ -4,64 +4,31 @@
 
 @section('content')
 
-    <h2>Edit Student</h2>
-
-    @if($errors->any())
-        <ul style="color: red;">
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+<div class="mx-auto w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    <h1 class="text-2xl font-bold text-slate-900">Edit Student</h1>
+    <p class="mb-6 mt-1 text-sm text-slate-500">Update the details of <span class="font-semibold text-slate-700">{{ $student->name }}</span>.</p>
 
     <form action="{{ route('students.update', $student->id) }}" method="POST">
         @csrf
         @method('PUT')
 
-        <label>Name:</label>
-        <input
-            type="text"
-            name="name"
-            value="{{ old('name', $student->name) }}"
-            required
-        >
-        <br><br>
+        <x-form-input name="name" label="Name" :value="$student->name" required />
 
-        <label>Email:</label>
-        <input
-            type="email"
-            name="email"
-            value="{{ old('email', $student->email) }}"
-            required
-        >
-        <br><br>
+        <div class="grid grid-cols-1 gap-x-4 md:grid-cols-2">
+            <x-form-input name="email" label="Email" type="email" :value="$student->email" required />
+            <x-form-input name="phone" label="Phone" :value="$student->phone" required />
+        </div>
 
-        <label>Phone:</label>
-        <input
-            type="text"
-            name="phone"
-            value="{{ old('phone', $student->phone) }}"
-            required
-        >
-        <br><br>
+        <x-form-textarea name="address" label="Address" :value="$student->address" />
 
-        <label>Address:</label>
-        <textarea name="address">{{ old('address', $student->address) }}</textarea>
-        <br><br>
+        <x-form-input name="date_of_birth" label="Date of Birth" type="date"
+                      :value="$student->date_of_birth ? \Carbon\Carbon::parse($student->date_of_birth)->format('Y-m-d') : ''" />
 
-        <label>Date of Birth:</label>
-        <input
-            type="date"
-            name="date_of_birth"
-            value="{{ old('date_of_birth', $student->date_of_birth ? \Carbon\Carbon::parse($student->date_of_birth)->format('Y-m-d') : '') }}"
-        >
-        <br><br>
-
-        <button type="submit">Update Student</button>
+        <div class="mt-2 flex flex-col gap-3 sm:flex-row">
+            <x-button type="submit">Update Student</x-button>
+            <x-button variant="secondary" :href="route('students.index')">Back to Student List</x-button>
+        </div>
     </form>
-
-    <br>
-
-    <a href="{{ route('students.index') }}">Back to Student List</a>
+</div>
 
 @endsection

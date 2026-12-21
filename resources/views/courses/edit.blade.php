@@ -1,57 +1,41 @@
+@extends('layouts.main')
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Course</title>
-</head>
-<body>
+@section('title', 'Edit Course')
 
-<h1>Edit Course</h1>
+@section('content')
 
-<form action="/courses/{{ $course->id }}" method="POST">
+<div class="mx-auto w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    <h1 class="text-2xl font-bold text-slate-900">Edit Course</h1>
+    <p class="mb-6 mt-1 text-sm text-slate-500">Update the details of <span class="font-semibold text-slate-700">{{ $course->name }}</span>.</p>
 
-    @csrf
-    @method('PUT')
+    <form action="/courses/{{ $course->id }}" method="POST">
+        @csrf
+        @method('PUT')
 
-    <label>Course Name:</label><br>
-    <input type="text" name="name" value="{{ $course->name }}" required>
-    <br><br>
+        <x-form-input name="name" label="Course Name" :value="$course->name" required />
 
-    <label>Description:</label><br>
-    <textarea name="description">{{ $course->description }}</textarea>
-    <br><br>
+        <x-form-textarea name="description" label="Description" :value="$course->description" />
 
-    <label>Duration (Weeks):</label><br>
-    <input type="number" name="duration" value="{{ $course->duration }}" min="1" required>
-    <br><br>
+        <div class="grid grid-cols-1 gap-x-4 md:grid-cols-2">
+            <x-form-input name="duration" label="Duration (Weeks)" type="number" min="1" :value="$course->duration" required />
+            <x-form-input name="fee" label="Fee" type="number" min="0" step="0.01" :value="$course->fee" required />
+        </div>
 
-    <label>Fee:</label><br>
-    <input type="number" name="fee" value="{{ $course->fee }}" min="0" step="0.01" required>
-    <br><br>
+        <x-form-select name="difficulty" label="Difficulty"
+                       :options="['Easy', 'Medium', 'Hard']" :value="$course->difficulty" required />
 
-    <label>Difficulty:</label><br>
-    <select name="difficulty" required>
-        <option value="Easy" {{ $course->difficulty == 'Easy' ? 'selected' : '' }}>Easy</option>
-        <option value="Medium" {{ $course->difficulty == 'Medium' ? 'selected' : '' }}>Medium</option>
-        <option value="Hard" {{ $course->difficulty == 'Hard' ? 'selected' : '' }}>Hard</option>
-    </select>
-    <br><br>
+        <label class="mb-6 flex items-center gap-2 text-sm font-medium text-slate-700">
+            <input type="checkbox" name="is_active" value="1"
+                   {{ (session()->hasOldInput() ? old('is_active') : $course->is_active) ? 'checked' : '' }}
+                   class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+            Active
+        </label>
 
-    <label>
-        <input type="checkbox" name="is_active" value="1"
-            {{ $course->is_active ? 'checked' : '' }}>
-        Active
-    </label>
+        <div class="flex flex-col gap-3 sm:flex-row">
+            <x-button type="submit">Update Course</x-button>
+            <x-button variant="secondary" href="/courses">Back to Course List</x-button>
+        </div>
+    </form>
+</div>
 
-    <br><br>
-
-    <button type="submit">Update Course</button>
-
-</form>
-
-<br>
-
-<a href="/courses">Back to Course List</a>
-
-</body>
-</html>
+@endsection
